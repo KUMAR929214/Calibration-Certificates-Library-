@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="Browse and search calibration certificates in the document library.">
+  <title>Calibration Certificates Library</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172b4d;
+      background: #f3f6fa;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --navy: #102a43;
+      --blue: #1769aa;
+      --muted: #62748a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    .hero { background: var(--navy); color: white; padding: 48px 24px 72px; }
+    .wrap { width: min(100%, 1040px); margin: 0 auto; }
+    .eyebrow { margin: 0 0 12px; color: #a9d8ff; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
+    .intro { max-width: 620px; margin: 14px 0 0; color: #d7e5f2; font-size: 1.05rem; line-height: 1.6; }
+    main { padding: 0 24px 56px; }
+    .library { margin-top: -32px; }
+    .toolbar { padding: 24px; background: white; border: 1px solid #e1e8f0; border-radius: 14px; box-shadow: 0 8px 24px rgb(16 42 67 / 8%); }
+    label { display: block; margin-bottom: 9px; font-size: .9rem; font-weight: 700; }
+    .search-wrap { position: relative; }
+    .search-icon { position: absolute; top: 50%; left: 15px; color: var(--muted); transform: translateY(-50%); pointer-events: none; }
+    input[type="search"] { width: 100%; min-height: 50px; padding: 12px 14px 12px 44px; border: 1px solid #bdc9d6; border-radius: 9px; color: var(--navy); font: inherit; }
+    input[type="search"]:focus { outline: 3px solid #b8ddfa; border-color: var(--blue); }
+    .result-count { margin: 13px 0 0; color: var(--muted); font-size: .9rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; margin-top: 20px; }
+    .card { display: flex; flex-direction: column; min-height: 172px; padding: 20px; background: white; border: 1px solid #e1e8f0; border-radius: 12px; box-shadow: 0 3px 12px rgb(16 42 67 / 4%); }
+    .file-type { display: inline-flex; align-items: center; gap: 7px; color: #a33a32; font-size: .76rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .file-icon { display: inline-grid; width: 25px; height: 29px; place-items: center; border: 1px solid #f0c4c0; border-radius: 4px; background: #fff3f1; font-size: .6rem; }
+    .card h2 { overflow-wrap: anywhere; margin: 14px 0 18px; font-size: 1.1rem; }
+    .actions { display: flex; gap: 10px; margin-top: auto; }
+    .button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; padding: 9px 14px; border: 1px solid var(--blue); border-radius: 7px; color: var(--blue); font-size: .9rem; font-weight: 700; text-decoration: none; }
+    .button.primary { background: var(--blue); color: white; }
+    .button:hover { filter: brightness(.92); }
+    .empty { grid-column: 1 / -1; padding: 32px 20px; border: 1px dashed #bdc9d6; border-radius: 12px; color: var(--muted); text-align: center; }
+    footer { padding: 0 24px 32px; color: var(--muted); font-size: .85rem; text-align: center; }
+    @media (max-width: 540px) { .hero { padding: 36px 20px 60px; } main { padding-right: 16px; padding-left: 16px; } .toolbar { padding: 19px; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Document library</p>
+      <h1>Calibration Certificates</h1>
+      <p class="intro">Find and open a certificate from the library. Search by certificate name or file number.</p>
+    </div>
+  </header>
+  <main>
+    <div class="wrap library">
+      <section class="toolbar" aria-label="Search certificates">
+        <label for="certificate-search">Search certificates</label>
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="certificate-search" type="search" placeholder="Try PG-002 or Hygrometer" autocomplete="off" aria-controls="certificate-list">
+        </div>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+      </section>
+      <section id="certificate-list" class="grid" aria-label="Certificate files">
+        <article class="card" data-name="Hygrometer-2.pdf">
+          <span class="file-type"><span class="file-icon" aria-hidden="true">PDF</span> PDF certificate</span>
+          <h2>Hygrometer-2.pdf</h2>
+          <div class="actions"><a class="button primary" href="Hygrometer-2.pdf" target="_blank" rel="noopener">View PDF</a><a class="button" href="Hygrometer-2.pdf" download>Download</a></div>
+        </article>
+        <article class="card" data-name="PG-002.pdf">
+          <span class="file-type"><span class="file-icon" aria-hidden="true">PDF</span> PDF certificate</span>
+          <h2>PG-002.pdf</h2>
+          <div class="actions"><a class="button primary" href="PG-002.pdf" target="_blank" rel="noopener">View PDF</a><a class="button" href="PG-002.pdf" download>Download</a></div>
+        </article>
+        <article class="card" data-name="PG-003.pdf">
+          <span class="file-type"><span class="file-icon" aria-hidden="true">PDF</span> PDF certificate</span>
+          <h2>PG-003.pdf</h2>
+          <div class="actions"><a class="button primary" href="PG-003.pdf" target="_blank" rel="noopener">View PDF</a><a class="button" href="PG-003.pdf" download>Download</a></div>
+        </article>
+        <article class="card" data-name="PG-021.pdf">
+          <span class="file-type"><span class="file-icon" aria-hidden="true">PDF</span> PDF certificate</span>
+          <h2>PG-021.pdf</h2>
+          <div class="actions"><a class="button primary" href="PG-021.pdf" target="_blank" rel="noopener">View PDF</a><a class="button" href="PG-021.pdf" download>Download</a></div>
+        </article>
+        <article class="card" data-name="PG-022.pdf">
+          <span class="file-type"><span class="file-icon" aria-hidden="true">PDF</span> PDF certificate</span>
+          <h2>PG-022.pdf</h2>
+          <div class="actions"><a class="button primary" href="PG-022.pdf" target="_blank" rel="noopener">View PDF</a><a class="button" href="PG-022.pdf" download>Download</a></div>
+        </article>
+        <article class="card" data-name="PG-025.pdf">
+          <span class="file-type"><span class="file-icon" aria-hidden="true">PDF</span> PDF certificate</span>
+          <h2>PG-025.pdf</h2>
+          <div class="actions"><a class="button primary" href="PG-025.pdf" target="_blank" rel="noopener">View PDF</a><a class="button" href="PG-025.pdf" download>Download</a></div>
+        </article>
+        <article class="card" data-name="PG-026.pdf">
+          <span class="file-type"><span class="file-icon" aria-hidden="true">PDF</span> PDF certificate</span>
+          <h2>PG-026.pdf</h2>
+          <div class="actions"><a class="button primary" href="PG-026.pdf" target="_blank" rel="noopener">View PDF</a><a class="button" href="PG-026.pdf" download>Download</a></div>
+        </article>
+      </section>
+    </div>
+  </main>
+  <footer>Calibration Certificates Library</footer>
+  <script>
+    const searchInput = document.getElementById('certificate-search');
+    const cards = [...document.querySelectorAll('.card')];
+    const list = document.getElementById('certificate-list');
+    const resultCount = document.getElementById('result-count');
+    const emptyState = document.createElement('p');
+    emptyState.className = 'empty';
+    emptyState.textContent = 'No certificates match your search. Try another name or file number.';
+    emptyState.hidden = true;
+    list.append(emptyState);
+
+    function filterCertificates() {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      for (const card of cards) {
+        const matches = card.dataset.name.toLocaleLowerCase().includes(query);
+        card.hidden = !matches;
+        if (matches) visible += 1;
+      }
+      emptyState.hidden = visible !== 0;
+      resultCount.textContent = `Showing ${visible} of ${cards.length} certificates`;
+    }
+
+    searchInput.addEventListener('input', filterCertificates);
+    filterCertificates();
+  </script>
+</body>
+</html>
